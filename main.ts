@@ -1,14 +1,8 @@
 namespace SpriteKind {
     export const Asteroid = SpriteKind.create()
+    export const QRCode = SpriteKind.create()
 }
 let numCols = 0
-sprites.onOverlap(SpriteKind.Player, SpriteKind.Enemy, function (sprite, otherSprite) {
-    sprites.destroy(otherSprite)
-    music.play(music.melodyPlayable(music.bigCrash), music.PlaybackMode.UntilDone)
-    scene.cameraShake(4, 500)
-    sprite.startEffect(effects.fire, 200)
-    info.changeLifeBy(-1)
-})
 function InitPlayer () {
     playerSquare = sprites.create(assets.image`Player`, SpriteKind.Player)
     info.setScore(0)
@@ -38,14 +32,22 @@ function spawnAsteriod (numToGen: number) {
         BogeySquare.setFlag(SpriteFlag.AutoDestroy, true)
     }
 }
+controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
+    if (info.life() != 0 && hasPlayer != false && sprites.allOfKind(SpriteKind.Projectile).length < maxShots) {
+        music.play(music.melodyPlayable(music.pewPew), music.PlaybackMode.InBackground)
+        dart = sprites.createProjectileFromSprite(assets.image`player-laser`, playerSquare, 0, -100)
+    }
+})
 function startGame () {
-    sprites.destroy(textSprite, effects.disintegrate, 500)
-    sprites.destroy(textSprite2, effects.disintegrate, 500)
-    sprites.destroy(textSprite3, effects.disintegrate, 500)
+    sprites.destroy(textSprite)
+    sprites.destroy(QR)
+    sprites.destroy(textSprite2)
+    sprites.destroy(textSprite3)
+    sprites.destroy(textSprite4)
     music.play(music.melodyPlayable(music.beamUp), music.PlaybackMode.InBackground)
     scene.setBackgroundImage(assets.image`GameBG`)
     hasPlayer = true
-    info.changeLifeBy(1)
+    info.changeLifeBy(2)
     InitPlayer()
 }
 function moveAsteriod () {
@@ -65,6 +67,12 @@ function SpawnGreenAlien () {
     moveAliens()
     calcNextAlienMove()
 }
+info.onScore(10000, function () {
+    music.play(music.melodyPlayable(music.baDing), music.PlaybackMode.UntilDone)
+    music.play(music.melodyPlayable(music.baDing), music.PlaybackMode.UntilDone)
+    music.play(music.melodyPlayable(music.baDing), music.PlaybackMode.UntilDone)
+    info.changeLifeBy(1)
+})
 function moveAliens () {
     sprite_list = sprites.allOfKind(SpriteKind.Enemy)
     aliensMoveDown = 0
@@ -89,17 +97,18 @@ function moveAliens () {
         moveAlienHoriz()
     }
 }
+sprites.onOverlap(SpriteKind.Player, SpriteKind.Asteroid, function (sprite, otherSprite) {
+    sprites.destroy(otherSprite)
+    music.play(music.melodyPlayable(music.bigCrash), music.PlaybackMode.InBackground)
+    scene.cameraShake(4, 500)
+    sprite.startEffect(effects.fire, 200)
+    info.changeLifeBy(-1)
+})
 function moveAlienHoriz () {
     for (let value2 of sprites.allOfKind(SpriteKind.Enemy)) {
         value2.x += alienDelta
     }
 }
-info.onScore(5000, function () {
-    music.play(music.melodyPlayable(music.baDing), music.PlaybackMode.UntilDone)
-    music.play(music.melodyPlayable(music.baDing), music.PlaybackMode.UntilDone)
-    music.play(music.melodyPlayable(music.baDing), music.PlaybackMode.UntilDone)
-    info.changeLifeBy(1)
-})
 function moveAlienDown () {
     for (let value3 of sprites.allOfKind(SpriteKind.Enemy)) {
         value3.y += 4
@@ -119,13 +128,6 @@ function SpawnMysterySupplyDrop (otherSprite: Sprite) {
     MysteryBoxSprite.setVelocity(0, 25)
     MysteryBoxSprite.setFlag(SpriteFlag.AutoDestroy, true)
 }
-sprites.onOverlap(SpriteKind.Player, SpriteKind.Asteroid, function (sprite, otherSprite) {
-    sprites.destroy(otherSprite)
-    music.play(music.melodyPlayable(music.bigCrash), music.PlaybackMode.InBackground)
-    scene.cameraShake(4, 500)
-    sprite.startEffect(effects.fire, 200)
-    info.changeLifeBy(-1)
-})
 function FireAlienLasers (amount: number) {
     for (let index = 0; index < amount; index++) {
         if (Math.percentChance(50)) {
@@ -137,14 +139,17 @@ function FireAlienLasers (amount: number) {
     }
 }
 function InitCreditScreen () {
+    effects.starField.startScreenEffect()
     textSprite = textsprite.create("Infinite Space Shooter", 0, 5)
     textSprite.setPosition(scene.screenWidth() / 2, 16)
-    textSprite2 = textsprite.create("Press any button to start", 0, 5)
-    textSprite2.setPosition(scene.screenWidth() / 2, scene.screenHeight() / 2)
-    textSprite3 = textsprite.create("the game.", 0, 5)
-    textSprite3.setPosition(scene.screenWidth() / 2, scene.screenHeight() / 2 + 8)
-    effects.starField.startScreenEffect()
-    music.play(music.createSong(assets.song`mySong`), music.PlaybackMode.LoopingInBackground)
+    QR = sprites.create(assets.image`DonationQR`, SpriteKind.QRCode)
+    QR.setPosition(scene.screenWidth() / 2, 50)
+    textSprite2 = textsprite.create("Scan to Donate", 0, 5)
+    textSprite2.setPosition(scene.screenWidth() / 2, scene.screenHeight() / 2 + 16)
+    textSprite3 = textsprite.create("Press any button to start", 0, 5)
+    textSprite3.setPosition(scene.screenWidth() / 2, scene.screenHeight() / 2 + 32)
+    textSprite4 = textsprite.create("the game.", 0, 5)
+    textSprite4.setPosition(scene.screenWidth() / 2, scene.screenHeight() / 2 + 40)
 }
 sprites.onOverlap(SpriteKind.Projectile, SpriteKind.Asteroid, function (sprite, otherSprite) {
     sprites.destroy(sprite)
@@ -159,12 +164,6 @@ function nuke () {
     sprites.destroyAllSpritesOfKind(SpriteKind.Player)
     Level += 1
 }
-controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
-    if (info.life() != 0 && hasPlayer != false && sprites.allOfKind(SpriteKind.Projectile).length < maxShots) {
-        music.play(music.melodyPlayable(music.pewPew), music.PlaybackMode.InBackground)
-        dart = sprites.createProjectileFromSprite(assets.image`player-laser`, playerSquare, 0, -100)
-    }
-})
 sprites.onOverlap(SpriteKind.Projectile, SpriteKind.Enemy, function (sprite, otherSprite) {
     sprites.destroy(sprite)
     otherSprite.startEffect(effects.disintegrate)
@@ -197,7 +196,13 @@ function checklevel () {
         }
     }
 }
-let dart: Sprite = null
+sprites.onOverlap(SpriteKind.Player, SpriteKind.Enemy, function (sprite, otherSprite) {
+    sprites.destroy(otherSprite)
+    music.play(music.melodyPlayable(music.bigCrash), music.PlaybackMode.UntilDone)
+    scene.cameraShake(4, 500)
+    sprite.startEffect(effects.fire, 200)
+    info.changeLifeBy(-1)
+})
 let alienLaser: Sprite = null
 let MysteryBoxSprite: Sprite = null
 let nextAlienMove = 0
@@ -207,9 +212,12 @@ let sprite_list: Sprite[] = []
 let AlienSquare: Sprite = null
 let aliensMoveLeft = 0
 let AsteroidShiftAmt = 0
+let textSprite4: TextSprite = null
 let textSprite3: TextSprite = null
 let textSprite2: TextSprite = null
+let QR: Sprite = null
 let textSprite: TextSprite = null
+let dart: Sprite = null
 let BogeySquare: Sprite = null
 let maxShots = 0
 let EnemyVel = 0

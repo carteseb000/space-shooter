@@ -3,72 +3,6 @@ namespace myImages {
 
     helpers._registerFactory("image", function(name: string) {
         switch(helpers.stringTrim(name)) {
-            case "image2":
-            case "Alien":return img`
-7 . . . . . . 7 
-7 . 7 7 7 7 . 7 
-. 7 . 7 7 . 7 . 
-. 7 7 7 7 7 7 . 
-. . 7 . . 7 . . 
-. . 7 7 7 7 . . 
-. 7 7 . . 7 7 . 
-7 7 . . . . 7 7 
-`;
-            case "image4":
-            case "MysteryBox":return img`
-cccccccccccccccc
-cddddbbbbbbddddc
-cddddbbbbbbddddc
-cddbbddddddbbddc
-cddbbddddddbbddc
-cddddddddddddbbc
-cddddddddddddbbc
-cddddddddddddbbc
-cddddddddddddbbc
-cddddddddddddbbc
-cddddddddddddbbc
-cddddddddddbbddc
-cddddddddddbbddc
-cddddddbbbbddddc
-cddddddbbbbddddc
-cddddddbbddddddc
-cddddddbbddddddc
-cddddddddddddddc
-cddddddddddddddc
-cddddddbbddddddc
-cddddddbbddddddc
-cccccccccccccccc
-`;
-            case "image5":
-            case "alien-laser":return img`
-. . . . . . . . 
-. . . . . . . . 
-. . . 2 2 . . . 
-. . . 2 2 . . . 
-. . . 2 2 . . . 
-. . . 2 2 . . . 
-. . . . . . . . 
-. . . . . . . . 
-`;
-            case "Y*|kh^S6U@3z$Ar:`GE[":
-            case "Player":return img`
-. . . . . . . c d . . . . . . . 
-. . . . . . . c d . . . . . . . 
-. . . . . . . c d . . . . . . . 
-. . . . . . . c b . . . . . . . 
-. . . . . . . f f . . . . . . . 
-. . . . . . . c 2 . . . . . . . 
-. . . . . . . f f . . . . . . . 
-. . . . . . . e 2 . . . . . . . 
-. . . . . . e e 4 e . . . . . . 
-. . . . . . e 2 4 e . . . . . . 
-. . . . . c c c e e e . . . . . 
-. . . . e e 2 2 2 4 e e . . . . 
-. . c f f f c c e e f f e e . . 
-. c c c c e e 2 2 2 2 4 2 e e . 
-c c c c c c e e 2 2 2 4 2 2 e e 
-c c c c c c e e 2 2 2 2 4 2 e e 
-`;
             case "#chk/PWT~#gA9pvzGB`}":
             case "PlayerLaser":return img`
 . . . . . . . . . . . . . . . . 
@@ -85,44 +19,6 @@ c c c c c c e e 2 2 2 2 4 2 e e
 . . . . . . 2 3 1 2 . . . . . . 
 . . . . . . . 3 1 3 . . . . . . 
 . . . . . . . 3 1 3 . . . . . . 
-. . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . 
-`;
-            case "x_H*#bZ}e^gVoriui:6U":
-            case "Asteroid":return img`
-. . . . . . . . . c c 8 . . . . 
-. . . . . . 8 c c c f 8 c c . . 
-. . . c c 8 8 f c a f f f c c . 
-. . c c c f f f c a a f f c c c 
-8 c c c f f f f c c a a c 8 c c 
-c c c b f f f 8 a c c a a a c c 
-c a a b b 8 a b c c c c c c c c 
-a f c a a b b a c c c c c f f c 
-a 8 f c a a c c a c a c f f f c 
-c a 8 a a c c c c a a f f f 8 a 
-. a c a a c f f a a b 8 f f c a 
-. . c c b a f f f a b b c c 6 c 
-. . . c b b a f f 6 6 a b 6 c . 
-. . . c c b b b 6 6 a c c c c . 
-. . . . c c a b b c c c . . . . 
-. . . . . c c c c c c . . . . . 
-`;
-            case "image7":
-            case "Asteroid0":return img`
-. . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . 
-. . . . . . . . . . . . . . . . 
-. . . . . . . c c c . . . . . . 
-. . . . . . a b a a . . . . . . 
-. . . . . c b a f c a c . . . . 
-. . . . c b b b f f a c c . . . 
-. . . . b b f a b b a a c . . . 
-. . . . c b f f b a f c a . . . 
-. . . . . c a a c b b a . . . . 
-. . . . . . c c c c . . . . . . 
-. . . . . . . c . . . . . . . . 
 . . . . . . . . . . . . . . . . 
 . . . . . . . . . . . . . . . . 
 `;
@@ -394,6 +290,59 @@ dd3333333333333333333d55555533333ddddddddd3333333333333333333dddddd333333ddddddd
 . . . . . . . . 
 . . . . . . . . 
 `;
+            case "image2":
+            case "Alien":return img`
+7 . . . . . . 7 
+7 . 7 7 7 7 . 7 
+. 7 . 7 7 . 7 . 
+. 7 7 7 7 7 7 . 
+. . 7 . . 7 . . 
+. . 7 7 7 7 . . 
+. 7 7 . . 7 7 . 
+7 7 . . . . 7 7 
+`;
+            case "image9":
+            case "DonationQR":return img`
+111111111111111111111111111111111111111
+1fffffff1f111ff11f11ffff1f1ff11fffffff1
+1f11111f1ff1111ff11f111ffff1ff1f11111f1
+1f1fff1f11fff1f1f1f1ff111f11111f1fff1f1
+1f1fff1f1fff11fff111f1f111ff111f1fff1f1
+1f1fff1f1f111111111f11fff111f11f1fff1f1
+1f11111f1f1ff1f1f11f1f1f1f11ff1f11111f1
+1fffffff1f1f1f1f1f1f1f1f1f1f1f1fffffff1
+11111111111f1111111fff1ff1f111111111111
+1111f11f1111ff1f11111ffff11fff11fff1ff1
+1fff1f11fff11f11f1f1f1f11f11f1ff11f1f11
+11f1111f111f1ffffffff11ff111111fffffff1
+1ff1fff11fff1f1f1111f11ffff1ff11f1f1ff1
+1111f1ff1ffff1111111111111f111ff11f1f11
+111ff1f1f11111111111111111f1111ff1f1ff1
+1f1f1f1f11111fffffffffff11f11111f11f1f1
+1ff1f111fff11fffffffffff11ffffff1f11111
+1f111f1fffff1fffffffffff111f11fff1ffff1
+111ff111fff11fffffffffff11ff1f111ff11f1
+1f11111f11ff1fffffffffff11f111111fffff1
+11fffff11ff11fffffffffff111fff11111ff11
+111f1f1f1f111fffffffffff11f1ff1ffff1f11
+111f1f111f111fffffffffff11ff111f11ffff1
+1ff1111f1ff11fffffffffff11ff11fffff1ff1
+1fff11111ff11fffffffffff11f111f11ff11f1
+1f1111fffff11fffffffffff111ff1ff11f11f1
+11f1ff11ff11111111111111111f11fff111ff1
+1f11111ff1ffff11f11ffffff1f111ffffffff1
+11ffff111f1111ff1fff11f1f1ffff1ff111111
+1ff11f1ff1ff11ff1f1fff1111111fffffffff1
+111111111fff1fff1ff1f111ff111f111f11ff1
+1fffffff1111f11ff11f1f1111f11f1f1f1fff1
+1f11111f11ffffff1ff1f11f111f1f111f1f111
+1f1fff1f1111fff1f1f11111ffff1ffffff1ff1
+1f1fff1f1f1f1ff1f111f1f1ff1f1ff1f1f1ff1
+1f1fff1f11f1ff11ffff11f1ff11f1f11f1f1f1
+1f11111f1111f111f11ffff1fff1fffff111111
+1fffffff11111fff1f111f11f1f1ff1f1f11ff1
+111111111111111111111111111111111111111
+`;
             case "mV%W~Y]S*ox3bHT]":
             case "GameBG":return img`
 ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
@@ -516,6 +465,99 @@ ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
 ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
 ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
 ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+`;
+            case "Y*|kh^S6U@3z$Ar:`GE[":
+            case "Player":return img`
+. . . . . . . c d . . . . . . . 
+. . . . . . . c d . . . . . . . 
+. . . . . . . c d . . . . . . . 
+. . . . . . . c b . . . . . . . 
+. . . . . . . f f . . . . . . . 
+. . . . . . . c 2 . . . . . . . 
+. . . . . . . f f . . . . . . . 
+. . . . . . . e 2 . . . . . . . 
+. . . . . . e e 4 e . . . . . . 
+. . . . . . e 2 4 e . . . . . . 
+. . . . . c c c e e e . . . . . 
+. . . . e e 2 2 2 4 e e . . . . 
+. . c f f f c c e e f f e e . . 
+. c c c c e e 2 2 2 2 4 2 e e . 
+c c c c c c e e 2 2 2 4 2 2 e e 
+c c c c c c e e 2 2 2 2 4 2 e e 
+`;
+            case "image7":
+            case "Asteroid0":return img`
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . c c c . . . . . . 
+. . . . . . a b a a . . . . . . 
+. . . . . c b a f c a c . . . . 
+. . . . c b b b f f a c c . . . 
+. . . . b b f a b b a a c . . . 
+. . . . c b f f b a f c a . . . 
+. . . . . c a a c b b a . . . . 
+. . . . . . c c c c . . . . . . 
+. . . . . . . c . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . 
+`;
+            case "x_H*#bZ}e^gVoriui:6U":
+            case "Asteroid":return img`
+. . . . . . . . . c c 8 . . . . 
+. . . . . . 8 c c c f 8 c c . . 
+. . . c c 8 8 f c a f f f c c . 
+. . c c c f f f c a a f f c c c 
+8 c c c f f f f c c a a c 8 c c 
+c c c b f f f 8 a c c a a a c c 
+c a a b b 8 a b c c c c c c c c 
+a f c a a b b a c c c c c f f c 
+a 8 f c a a c c a c a c f f f c 
+c a 8 a a c c c c a a f f f 8 a 
+. a c a a c f f a a b 8 f f c a 
+. . c c b a f f f a b b c c 6 c 
+. . . c b b a f f 6 6 a b 6 c . 
+. . . c c b b b 6 6 a c c c c . 
+. . . . c c a b b c c c . . . . 
+. . . . . c c c c c c . . . . . 
+`;
+            case "image4":
+            case "MysteryBox":return img`
+cccccccccccccccc
+cddddbbbbbbddddc
+cddddbbbbbbddddc
+cddbbddddddbbddc
+cddbbddddddbbddc
+cddddddddddddbbc
+cddddddddddddbbc
+cddddddddddddbbc
+cddddddddddddbbc
+cddddddddddddbbc
+cddddddddddddbbc
+cddddddddddbbddc
+cddddddddddbbddc
+cddddddbbbbddddc
+cddddddbbbbddddc
+cddddddbbddddddc
+cddddddbbddddddc
+cddddddddddddddc
+cddddddddddddddc
+cddddddbbddddddc
+cddddddbbddddddc
+cccccccccccccccc
+`;
+            case "image5":
+            case "alien-laser":return img`
+. . . . . . . . 
+. . . . . . . . 
+. . . 2 2 . . . 
+. . . 2 2 . . . 
+. . . 2 2 . . . 
+. . . 2 2 . . . 
+. . . . . . . . 
+. . . . . . . . 
 `;
             case "image8":
             case "OGCreditScreen":return img`
@@ -654,7 +696,14 @@ ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
     helpers._registerFactory("song", function(name: string) {
         switch(helpers.stringTrim(name)) {
             case "song1":
-            case "mySong":return hex`0078000408020306001c00010a006400f4016400000400000000000000000000000000000000020c0014001800011634003800011608001c000e050046006603320000040a002d00000064001400010000020000023c0000000400010f04000800011108000c00010f0c001000010c18001c00011120002400010f24002800011128002c00010f2c003000010c38003c00010f09010e02026400000403780000040a000301000000640001c80000040100000000640001640000040100000000fa0004af00000401c80000040a00019600000414000501006400140005010000002c0104dc00000401fa0000040a0001c8000004140005d0076400140005d0070000c800029001f40105c201f4010a0005900114001400039001000005c201f4010500058403050032000584030000fa00049001000005c201f4010500058403c80032000584030500640005840300009001049001000005c201f4010500058403c80064000584030500c8000584030000f40105ac0d000404a00f00000a0004ac0d2003010004a00f0000280004ac0d9001010004a00f0000280002d00700040408070f0064000408070000c80003c800c8000e7d00c80019000e64000f0032000e78000000fa00032c01c8000ee100c80019000ec8000f0032000edc000000fa0003f401c8000ea901c80019000e90010f0032000ea4010000fa0001c8000004014b000000c800012c01000401c8000000c8000190010004012c010000c80002c800000404c8000f0064000496000000c80002c2010004045e010f006400042c010000640002c409000404c4096400960004f6090000f40102b80b000404b80b64002c0104f40b0000f401022003000004200300040a000420030000ea01029001000004900100040a000490010000900102d007000410d0076400960010d0070000c8004800000001000102040005000102080009000102100011000104140015000104180019000104200021000106240025000106280029000106300031000102340035000102380039000102`;
+            case "mySong":return hex`0078000408020205001c000f0a006400f4010a00000400000000000000000000000000000000020c000c00100001292c003000012909010e02026400000403780000040a000301000000640001c80000040100000000640001640000040100000000fa0004af00000401c80000040a00019600000414000501006400140005010000002c0104dc00000401fa0000040a0001c8000004140005d0076400140005d0070000c800029001f40105c201f4010a0005900114001400039001000005c201f4010500058403050032000584030000fa00049001000005c201f4010500058403c80032000584030500640005840300009001049001000005c201f4010500058403c80064000584030500c8000584030000f40105ac0d000404a00f00000a0004ac0d2003010004a00f0000280004ac0d9001010004a00f0000280002d00700040408070f0064000408070000c80003c800c8000e7d00c80019000e64000f0032000e78000000fa00032c01c8000ee100c80019000ec8000f0032000edc000000fa0003f401c8000ea901c80019000e90010f0032000ea4010000fa0001c8000004014b000000c800012c01000401c8000000c8000190010004012c010000c80002c800000404c8000f0064000496000000c80002c2010004045e010f006400042c010000640002c409000404c4096400960004f6090000f40102b80b000404b80b64002c0104f40b0000f401022003000004200300040a000420030000ea01029001000004900100040a000490010000900102d007000410d0076400960010d0070000c8004200000001000108040005000108080009000108100011000104140015000104180019000104200021000109280029000108300031000104340035000104380039000104`;
+        }
+        return null;
+    })
+
+    helpers._registerFactory("json", function(name: string) {
+        switch(helpers.stringTrim(name)) {
+
         }
         return null;
     })
