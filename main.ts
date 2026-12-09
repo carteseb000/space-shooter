@@ -1,15 +1,16 @@
 namespace SpriteKind {
     export const Asteroid = SpriteKind.create()
     export const QRCode = SpriteKind.create()
+    export const Supplies = SpriteKind.create()
 }
 let numCols = 0
 function InitPlayer () {
-    playerSquare = sprites.create(assets.image`Player`, SpriteKind.Player)
+    playerSquare = sprites.create(assets.image`player`, SpriteKind.Player)
     info.setScore(0)
     info.changeLifeBy(-2)
     playerSquare.setPosition(75, 116)
     playerSquare.setStayInScreen(true)
-    controller.moveSprite(playerSquare, 100, 0)
+    controller.moveSprite(playerSquare, 100, 100)
 }
 function InitVariables () {
     hasPlayer = false
@@ -50,6 +51,29 @@ function startGame () {
     info.changeLifeBy(2)
     InitPlayer()
 }
+sprites.onOverlap(SpriteKind.Player, SpriteKind.Supplies, function (sprite, otherSprite) {
+    sprites.destroy(otherSprite)
+    if (Math.percentChance(50)) {
+        info.changeLifeBy(randint(1, 3))
+    } else {
+        spawnAsteriod(1)
+    }
+    if (Math.percentChance(50)) {
+        info.changeScoreBy(randint(25, 250))
+    } else {
+        spawnAsteriod(1)
+    }
+})
+sprites.onOverlap(SpriteKind.Projectile, SpriteKind.Asteroid, function (sprite, otherSprite) {
+    sprites.destroy(sprite)
+    otherSprite.startEffect(effects.disintegrate)
+    music.play(music.melodyPlayable(music.bigCrash), music.PlaybackMode.InBackground)
+    sprites.destroy(otherSprite)
+    if (Math.percentChance(10)) {
+        SpawnMysterySupplyDrop(otherSprite)
+    }
+    info.changeScoreBy(25)
+})
 function moveAsteriod () {
     for (let value of sprites.allOfKind(SpriteKind.Asteroid)) {
         value.y += 4
@@ -122,7 +146,7 @@ function calcNextAlienMove () {
     nextAlienMove = game.runtime() + currAlienPause
 }
 function SpawnMysterySupplyDrop (otherSprite: Sprite) {
-    MysteryBoxSprite = sprites.create(assets.image`MysteryBox`, SpriteKind.Player)
+    MysteryBoxSprite = sprites.create(assets.image`MysteryBox`, SpriteKind.Supplies)
     MysteryBoxSprite.x = otherSprite.x
     MysteryBoxSprite.y = otherSprite.y
     MysteryBoxSprite.setVelocity(0, 25)
@@ -151,13 +175,6 @@ function InitCreditScreen () {
     textSprite4 = textsprite.create("the game.", 0, 5)
     textSprite4.setPosition(scene.screenWidth() / 2, scene.screenHeight() / 2 + 40)
 }
-sprites.onOverlap(SpriteKind.Projectile, SpriteKind.Asteroid, function (sprite, otherSprite) {
-    sprites.destroy(sprite)
-    otherSprite.startEffect(effects.disintegrate)
-    music.play(music.melodyPlayable(music.bigCrash), music.PlaybackMode.InBackground)
-    sprites.destroy(otherSprite)
-    info.changeScoreBy(25)
-})
 function nuke () {
     sprites.destroyAllSpritesOfKind(SpriteKind.Player)
     sprites.destroyAllSpritesOfKind(SpriteKind.Enemy)
